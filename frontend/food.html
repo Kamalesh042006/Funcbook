@@ -1,0 +1,37 @@
+<h2>Select Food Package</h2>
+
+<button onclick="finish('Non-Veg', 500)">non_veg</button>
+<button onclick="finish('Veg', 300)">veg</button>
+<script>
+function finish(food, price) {
+
+    let event = localStorage.getItem("event");
+    let mahal = localStorage.getItem("mahal");
+    let decoration = localStorage.getItem("decoration");
+    let makeup = localStorage.getItem("makeup");
+    let camera = localStorage.getItem("camera");
+
+    let total =
+        Number(price) +
+        Number(localStorage.getItem("makeup_price") || 0) +
+        Number(localStorage.getItem("camera_price") || 0) +
+        50000 + 2000;
+
+    localStorage.setItem("food", food);
+    localStorage.setItem("total_price", total);
+
+    fetch("../backend/save_booking.php", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            event, mahal, decoration, makeup, camera, food, total_price: total
+        })
+    })
+    .then(res => res.text())
+    .then(data => {
+        window.location.href = "summary.html";
+    });
+}
+</script>

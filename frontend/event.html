@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select Event</title>
+</head>
+<body>
+
+<h2>Select Your Event</h2>
+
+<button onclick="selectEvent('Marriage')">Marriage</button>
+<button onclick="selectEvent('Birthday')">Birthday</button>
+<button onclick="selectEvent('party')">party</button>
+
+<script>
+function selectEvent(eventName) {
+    localStorage.setItem("event", eventName); 
+
+    window.location.href = "mahal.html";
+}
+</script>
+
+
+
+</body>
+</html>

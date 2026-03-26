@@ -1,0 +1,11 @@
+CREATE TABLE mahal (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100),
+    location VARCHAR(100),
+    price INT,
+    image VARCHAR(255)
+);
+INSERT INTO mahal (name, location, price, image) VALUES
+('Royal Mahal', 'Chennai', 100000, 'mahal1.jpeg'),
+('Grand Palace', 'Coimbatore', 80000, 'mahal2.jpeg'),
+('Elite Hall', 'Madurai', 60000, 'mahal3.jpeg');

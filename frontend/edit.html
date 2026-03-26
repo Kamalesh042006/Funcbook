@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Booking</title>
+</head>
+
+<body>
+
+<h2>Edit Booking</h2>
+
+<input id="event" placeholder="Event"><br><br>
+<input id="mahal" placeholder="Mahal"><br><br>
+<input id="decoration" placeholder="Decoration"><br><br>
+<input id="makeup" placeholder="Makeup"><br><br>
+<input id="camera" placeholder="Camera"><br><br>
+<input id="food" placeholder="Food"><br><br>
+
+<button onclick="update()">Update</button>
+
+<script>
+let id = new URLSearchParams(window.location.search).get("id");
+
+// load existing data
+fetch("../backend/get_single.php?id=" + id)
+.then(res => res.json())
+.then(data => {
+    document.getElementById("event").value = data.event;
+    document.getElementById("mahal").value = data.mahal;
+    document.getElementById("decoration").value = data.decoration;
+    document.getElementById("makeup").value = data.makeup;
+    document.getElementById("camera").value = data.camera;
+    document.getElementById("food").value = data.food;
+});
+
+function update() {
+
+    let updatedData = {
+        id: id,
+        event: document.getElementById("event").value,
+        mahal: document.getElementById("mahal").value,
+        decoration: document.getElementById("decoration").value,
+        makeup: document.getElementById("makeup").value,
+        camera: document.getElementById("camera").value,
+        food: document.getElementById("food").value
+    };
+
+    fetch("../backend/update_booking.php", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(updatedData)
+    })
+    .then(res => res.text())
+    .then(data => {
+        alert("Updated Successfully");
+        window.location.href = "dashboard.html";
+    });
+
+}
+</script>
+
+</body>
+</html>

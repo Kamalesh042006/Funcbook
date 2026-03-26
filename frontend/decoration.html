@@ -1,0 +1,14 @@
+<h2>Select Decoration</h2>
+
+<button onclick="next('decoration 1')">Stage Decoration 1</button>
+<img src="decoration 1.jpeg">
+<button onclick="next('decoration 2')">Stage Decoration 2</button>
+<img src="decoration 2.jpeg">
+
+
+<script>
+function next(name) {
+    localStorage.setItem("decoration", name);
+    window.location.href = "makeup.html";
+}
+</script>

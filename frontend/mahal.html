@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select Mahal</title>
+</head>
+<body>
+
+<h2>Select Mahal</h2>
+
+<div>
+    <h3>DS mahal</h3>
+        <img src="ds mahal.jpeg">
+
+    <p>Location: Chennai</p>
+    <p>Price: ₹50,000</p>
+    <button onclick="bookMahal('DS mahal')">Book Now</button>
+</div>
+
+<br>
+
+<div>
+    <h3>vela mahal</h3>
+    <img src="vela mahal.jpeg">
+    <p>Location: Coimbatore</p>
+    <p>Price: ₹40,000</p>
+    <button onclick="bookMahal('vela mahal')">Book Now</button>
+</div>
+
+<script>
+function bookMahal(name) {
+    localStorage.setItem("mahal", name);
+    window.location.href = "decoration.html";
+}
+</script>
+
+</body>
+</html>
